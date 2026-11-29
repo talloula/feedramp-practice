@@ -1,6 +1,9 @@
 import http from "node:http";
+import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { createTodoStore } from "./todos.js";
+
+const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 
 export function createServer(store = createTodoStore()) {
   return http.createServer(async (req, res) => {
@@ -12,6 +15,10 @@ export function createServer(store = createTodoStore()) {
     // GET /health
     // Liveness check. Always answers 200 with { "ok": true }.
     if (req.method === "GET" && req.url === "/health") return send(200, { ok: true });
+
+    // GET /ver
+    // Read-only. Returns the current API version (from package.json): { "version": "0.1.0" }
+    if (req.method === "GET" && req.url === "/ver") return send(200, { version });
 
     // GET /bonjour
     // French hello world: { "message": "Bonjour le monde !", "timestamp": ISO-8601 }
