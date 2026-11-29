@@ -22,3 +22,12 @@ create a /bonjour endpoint that returns a similar message to helloworld but in F
 
 ## PRAC-4 (README "built by feedramp.ai")
 - [x] Appended "Built by feedramp.ai" to README.md. Note: progress.md header was left over from PRAC-3.
+
+## Claim by claude-code on WIN-LE744EUJCC3 (vps1-claude-1) at 2026-11-29T15:58:34.388Z
+- [ ] (the agent keeps this list of done / next up to date)
+
+## PRAC-6 (Arabic hello world at /marhaba)
+- [x] Added GET /marhaba in src/server.js returning { message: "مرحبا بالعالم!", timestamp: ISO-8601 }, mirroring /bonjour.
+- [x] JSON responses now declare `charset=utf-8` so non-ASCII text decodes reliably in clients.
+- [x] Added test in test/server.test.js; npm test passes (9/9).
+- Note: this file's header/spec section is still the PRAC-3 one; PRAC-6 spec came from the task prompt.
