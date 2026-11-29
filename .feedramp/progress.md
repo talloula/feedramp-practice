@@ -32,4 +32,4 @@ create a /bonjour endpoint that returns a similar message to helloworld but in F
 - Note: the spec/acceptance header at the top of this file is still from PRAC-3.
 
 ## Claim by claude-code on WIN-LE744EUJCC3 (vps1-claude-1) at 2026-11-29T16:16:41.024Z
-- [ ] (the agent keeps this list of done / next up to date)
+- [x] Verified the existing /bonjouno implementation and test; npm test passes (9/9). No code changes needed; feature complete.
