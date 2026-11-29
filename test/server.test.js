@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { createServer } from "../src/server.js";
 
 async function withServer(fn) {
@@ -13,6 +14,18 @@ test("health check", () => withServer(async (base) => {
   const res = await fetch(`${base}/health`);
   assert.equal(res.status, 200);
   assert.deepEqual(await res.json(), { ok: true });
+}));
+
+test("ver returns the API version from package.json", () => withServer(async (base) => {
+  const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+  const res = await fetch(`${base}/ver`);
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { version });
+}));
+
+test("ver is read-only", () => withServer(async (base) => {
+  const res = await fetch(`${base}/ver`, { method: "POST", body: "{}" });
+  assert.equal(res.status, 404);
 }));
 
 test("bonjour returns French message and timestamp", () => withServer(async (base) => {
