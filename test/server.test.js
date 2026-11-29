@@ -31,6 +31,15 @@ test("bonjouno returns Italian message and timestamp", () => withServer(async (b
   assert.ok(!Number.isNaN(Date.parse(body.timestamp)));
 }));
 
+test("marhaba returns Arabic message and timestamp", () => withServer(async (base) => {
+  const res = await fetch(`${base}/marhaba`);
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get("content-type"), /charset=utf-8/);
+  const body = await res.json();
+  assert.equal(body.message, "مرحبا بالعالم!");
+  assert.ok(!Number.isNaN(Date.parse(body.timestamp)));
+}));
+
 test("create then list", () => withServer(async (base) => {
   const created = await fetch(`${base}/todos`, { method: "POST", body: JSON.stringify({ title: "buy milk" }) });
   assert.equal(created.status, 201);
