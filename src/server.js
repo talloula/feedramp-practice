@@ -5,7 +5,7 @@ import { createTodoStore } from "./todos.js";
 export function createServer(store = createTodoStore()) {
   return http.createServer(async (req, res) => {
     const send = (status, body) => {
-      res.writeHead(status, { "Content-Type": "application/json" });
+      res.writeHead(status, { "Content-Type": "application/json; charset=utf-8" });
       res.end(JSON.stringify(body));
     };
 
@@ -17,6 +17,12 @@ export function createServer(store = createTodoStore()) {
     // French hello world: { "message": "Bonjour le monde !", "timestamp": ISO-8601 }
     if (req.method === "GET" && req.url === "/bonjour") {
       return send(200, { message: "Bonjour le monde !", timestamp: new Date().toISOString() });
+    }
+
+    // GET /marhaba
+    // Arabic hello world: { "message": "مرحبا بالعالم!", "timestamp": ISO-8601 }
+    if (req.method === "GET" && req.url === "/marhaba") {
+      return send(200, { message: "مرحبا بالعالم!", timestamp: new Date().toISOString() });
     }
 
     // GET /todos
