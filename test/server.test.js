@@ -23,6 +23,14 @@ test("bonjour returns French message and timestamp", () => withServer(async (bas
   assert.ok(!Number.isNaN(Date.parse(body.timestamp)));
 }));
 
+test("bonjouno returns Italian message and timestamp", () => withServer(async (base) => {
+  const res = await fetch(`${base}/bonjouno`);
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.message, "Ciao mondo!");
+  assert.ok(!Number.isNaN(Date.parse(body.timestamp)));
+}));
+
 test("create then list", () => withServer(async (base) => {
   const created = await fetch(`${base}/todos`, { method: "POST", body: JSON.stringify({ title: "buy milk" }) });
   assert.equal(created.status, 201);

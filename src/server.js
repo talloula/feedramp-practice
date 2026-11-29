@@ -19,6 +19,12 @@ export function createServer(store = createTodoStore()) {
       return send(200, { message: "Bonjour le monde !", timestamp: new Date().toISOString() });
     }
 
+    // GET /bonjouno
+    // Italian hello world: { "message": "Ciao mondo!", "timestamp": ISO-8601 }
+    if (req.method === "GET" && req.url === "/bonjouno") {
+      return send(200, { message: "Ciao mondo!", timestamp: new Date().toISOString() });
+    }
+
     // GET /todos
     // Returns every to-do as a JSON array (200).
     if (req.method === "GET" && req.url === "/todos") return send(200, store.list());
