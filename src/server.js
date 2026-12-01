@@ -38,6 +38,18 @@ export function createServer(store = createTodoStore()) {
       return send(200, { message: "مرحبا بالعالم!", timestamp: new Date().toISOString() });
     }
 
+    // GET /multiply?a=2&b=3
+    // Multiplies two numbers: { "result": 6 }
+    //   400 -> { "error": "..." } if a or b is missing or not a finite number
+    if (req.method === "GET" && /^\/multiply(\?|$)/.test(req.url)) {
+      const params = new URL(req.url, "http://localhost").searchParams;
+      const [a, b] = ["a", "b"].map((k) => (params.get(k)?.trim() ? Number(params.get(k)) : NaN));
+      if (!Number.isFinite(a) || !Number.isFinite(b)) {
+        return send(400, { error: "query parameters a and b must be numbers" });
+      }
+      return send(200, { result: a * b });
+    }
+
     // GET /todos
     // Returns every to-do as a JSON array (200).
     if (req.method === "GET" && req.url === "/todos") return send(200, store.list());
