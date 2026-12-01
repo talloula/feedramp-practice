@@ -53,7 +53,22 @@ test("marhaba returns Arabic message and timestamp", () => withServer(async (bas
   assert.ok(!Number.isNaN(Date.parse(body.timestamp)));
 }));
 
-test("create then list", () => withServer(async (base) => {
+test("multiply returns the product of a and b", () => withServer(async (base) => {
+  const res = await fetch(`${base}/multiply?a=6&b=7`);
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { result: 42 });
+  assert.deepEqual(await (await fetch(`${base}/multiply?a=-1.5&b=2`)).json(), { result: -3 });
+}));
+
+test("multiply rejects missing or non-numeric input with 400", () => withServer(async (base) => {
+  for (const qs of ["", "?a=2", "?a=2&b=", "?a=x&b=3", "?a=Infinity&b=1"]) {
+    const res = await fetch(`${base}/multiply${qs}`);
+    assert.equal(res.status, 400, qs);
+    assert.ok((await res.json()).error);
+  }
+}));
+
+test("create then list",() => withServer(async (base) => {
   const created = await fetch(`${base}/todos`, { method: "POST", body: JSON.stringify({ title: "buy milk" }) });
   assert.equal(created.status, 201);
   const list = await (await fetch(`${base}/todos`)).json();
